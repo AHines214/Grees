@@ -1,4 +1,14 @@
-# Quanta development log
+# Grees development log
+
+Grees is the release name. The historical entries below refer to Quanta and Aegis. For current instructions use the root README.
+
+## Phase 12 Grees v0.1.0
+
+The Rust core and installed Python distribution use grees. The FFI crate is grees-ffi. The SDK loads libgrees_ffi.so through GreesCore. Use GREES_FFI_LIB for an explicit path and GREES_TEST_BWRAP for live sandbox tests.
+
+The renamed checkout passed 95 Rust tests and 82 Python tests on WSL2 with Rust 1.75.0 and Python 3.12.3, including all four live sandbox checks. Wire parity matched 4,979 cases and recovery parity matched 113,825 sequences. Both journal checks passed. Strict Twine checks passed for the source archive and manylinux_2_34_x86_64 wheel. A fresh environment loaded the bundled library and passed all six SDK tests.
+
+## Quanta development log
 
 ## Phase 12 experimental preview v0.1.0
 

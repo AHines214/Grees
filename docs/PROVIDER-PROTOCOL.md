@@ -1,8 +1,8 @@
 # Provider Protocol (Phase 7, version 1)
 
-Status: experimental `version: 1` model-independent HTTP/JSON contract for `quanta_core::provider` (Rust) and `quanta_reference.provider` (Python).
+Status: experimental `version: 1` model-independent HTTP/JSON contract for `grees::provider` (Rust) and `grees_reference.provider` (Python).
 
-This protocol separates the Quanta execution loop from specific model vendors. It defines a strict, bounded JSON request/response envelope and a pluggable `HttpTransport` boundary. It does **not** perform tool execution, sandbox model outputs, or make live vendor API calls in automated tests.
+This protocol separates the Grees execution loop from specific model vendors. It defines a strict, bounded JSON request/response envelope and a pluggable `HttpTransport` boundary. It does **not** perform tool execution, sandbox model outputs, or make live vendor API calls in automated tests.
 
 ## Bounds and configuration
 
@@ -64,8 +64,8 @@ Responses must be valid UTF-8 JSON within `max_response_bytes`, contain HTTP sta
 
 Both implementations expose a minimal `HttpTransport` interface (`post_json(url, headers, body, timeout_ms, max_response_bytes) -> (status, body)`) so callers control networking, TLS, retries, and vendor translation:
 
-- **Rust (`quanta_core::provider::LoopbackHttpTransport`)**: pure `std::net::TcpStream` HTTP/1.1 client restricted to `http://127.0.0.1:<port>/...` and `http://localhost:<port>/...` (connects directly to `127.0.0.1:<port>` with no DNS lookup). Rejects `https://` (`UnsupportedScheme`) and non-loopback hosts (`InvalidConfig`), sets read/write timeouts, sends `Connection: close` and `Content-Type: application/json`, bounds response reads to `max_response_bytes`, and rejects `Transfer-Encoding: chunked`. This keeps `quanta-core` free of TLS and async runtime dependencies. Live HTTPS providers must supply an external `HttpTransport` implementation (for example, wrapping a reviewed TLS HTTP client outside `quanta-core`), and external Rust `HttpTransport` impls must attach `Content-Type: application/json` themselves (`HttpModel` supplies `Accept` and optional `Authorization`).
-- **Python (`quanta_reference.provider.UrllibHttpTransport`)**: stdlib HTTP/HTTPS client with bounded reads (`max_response_bytes + 1`), explicit socket timeout, rejection of non-`http`/`https` schemes, `ProxyHandler({})` (environment proxies disabled), and all redirects disabled (`_NoRedirectHandler`).
+- **Rust (`grees::provider::LoopbackHttpTransport`)**: pure `std::net::TcpStream` HTTP/1.1 client restricted to `http://127.0.0.1:<port>/...` and `http://localhost:<port>/...` (connects directly to `127.0.0.1:<port>` with no DNS lookup). Rejects `https://` (`UnsupportedScheme`) and non-loopback hosts (`InvalidConfig`), sets read/write timeouts, sends `Connection: close` and `Content-Type: application/json`, bounds response reads to `max_response_bytes`, and rejects `Transfer-Encoding: chunked`. This keeps `grees` free of TLS and async runtime dependencies. Live HTTPS providers must supply an external `HttpTransport` implementation (for example, wrapping a reviewed TLS HTTP client outside `grees`), and external Rust `HttpTransport` impls must attach `Content-Type: application/json` themselves (`HttpModel` supplies `Accept` and optional `Authorization`).
+- **Python (`grees_reference.provider.UrllibHttpTransport`)**: stdlib HTTP/HTTPS client with bounded reads (`max_response_bytes + 1`), explicit socket timeout, rejection of non-`http`/`https` schemes, `ProxyHandler({})` (environment proxies disabled), and all redirects disabled (`_NoRedirectHandler`).
 
 Note: `HttpModel` treats the configured provider endpoint and external `HttpTransport` as trusted host-configured components. Response parsing defends the loop against malformed JSON and oversized bodies, not against compromised model intent; tool execution still requires explicit registries and isolation (e.g., `SandboxedToolDispatcher`).
 

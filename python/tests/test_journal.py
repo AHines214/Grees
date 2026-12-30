@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from quanta_reference.journal import (
+from grees_reference.journal import (
     JournalError,
     JournalPayload,
     JournalWriter,
@@ -17,7 +17,7 @@ from quanta_reference.journal import (
     inspect_lock,
     recover_journal,
 )
-from quanta_reference.recovery import Record, RecordKind, Status, StatusKind
+from grees_reference.recovery import Record, RecordKind, Status, StatusKind
 
 
 class JournalTests(unittest.TestCase):
@@ -212,7 +212,7 @@ class JournalTests(unittest.TestCase):
 
             # Non-Linux conservative behavior: valid PID treated as LIVE.
             lock_path.write_text("999999999\n", encoding="ascii")
-            with mock.patch("quanta_reference.journal.sys.platform", "darwin"):
+            with mock.patch("grees_reference.journal.sys.platform", "darwin"):
                 self.assertEqual(
                     inspect_lock(path),
                     LockStatus(LockKind.LIVE, 999999999),
@@ -222,9 +222,9 @@ class JournalTests(unittest.TestCase):
             self.assertTrue(lock_path.exists())
 
     def test_journal_frames_omit_secret_arguments_and_values(self) -> None:
-        from quanta_reference import Continue, Finish, MockModel
-        from quanta_reference.journaled import execute_with_tools_journaled
-        from quanta_reference.tools import ToolCall, ToolRegistry
+        from grees_reference import Continue, Finish, MockModel
+        from grees_reference.journaled import execute_with_tools_journaled
+        from grees_reference.tools import ToolCall, ToolRegistry
 
         secret_arg = "SUPER_SECRET_ARG_VALUE_987654"
         secret_continue = "SECRET_MODEL_THOUGHT_123456"

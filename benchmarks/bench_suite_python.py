@@ -1,9 +1,9 @@
-"""Controlled in-process Python benchmark suite for Quanta Phase 9.
+"""Controlled in-process Python benchmark suite for Grees Phase 9.
 
 Usage:
     python3 benchmarks/bench_suite_python.py <workload> <warmup> <iterations> <samples>
 
-Workloads (matching crates/quanta-core/examples/bench_suite.rs):
+Workloads (matching crates/grees/examples/bench_suite.rs):
 - loop_basic: fresh MockModel([Continue("thinking"), Finish("answer")]), execute(model, "task", 3)
 - loop_tools: ToolRegistry with "add" and "echo" enabled once outside the timed loop;
   each op constructs a fresh MockModel([add(19, 23), echo("hello"), Finish("done")])
@@ -20,7 +20,7 @@ import json
 import sys
 from time import perf_counter_ns
 
-from quanta_reference import (
+from grees_reference import (
     Continue,
     Event,
     Finish,
@@ -30,7 +30,7 @@ from quanta_reference import (
     execute,
     execute_with_tools,
 )
-from quanta_reference.telemetry import TelemetryCollector, execute_with_telemetry
+from grees_reference.telemetry import TelemetryCollector, execute_with_telemetry
 
 WORKLOADS = ("loop_basic", "loop_tools", "loop_telemetry")
 

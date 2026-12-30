@@ -1,14 +1,14 @@
 # IPC serialization property checks
 
-Run from the Quanta root on Linux with Rust nightly and cargo-fuzz. The fuzz workspace owns its lockfile and dependencies. The standard offline suite still uses the root workspace.
+Run from the Grees root on Linux with Rust nightly and cargo-fuzz. The fuzz workspace owns its lockfile and dependencies. The standard offline suite still uses the root workspace.
 
 For the isolated WSL installation, use these exports in a dedicated shell.
 
 ```bash
-export RUSTUP_HOME="$HOME/.cache/quanta-fuzz/rustup"
-export CARGO_HOME="$HOME/.cache/quanta-fuzz/cargo"
+export RUSTUP_HOME="$HOME/.cache/grees-fuzz/rustup"
+export CARGO_HOME="$HOME/.cache/grees-fuzz/cargo"
 export PATH="$CARGO_HOME/bin:$PATH"
-export CARGO_TARGET_DIR="$HOME/.cache/quanta-fuzz/target"
+export CARGO_TARGET_DIR="$HOME/.cache/grees-fuzz/target"
 export RUSTUP_TOOLCHAIN=nightly
 export CARGO_BUILD_JOBS=2
 ```

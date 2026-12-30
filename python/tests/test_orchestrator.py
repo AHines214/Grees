@@ -1,4 +1,4 @@
-"""Tests for bounded concurrent orchestration in quanta_reference.orchestrator."""
+"""Tests for bounded concurrent orchestration in grees_reference.orchestrator."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -7,9 +7,9 @@ import threading
 import time
 import unittest
 
-from quanta_reference import Continue, Event, Finish, MockModel, ModelError, ToolCall, ToolRegistry
-from quanta_reference.journal import recover_journal
-from quanta_reference.orchestrator import (
+from grees_reference import Continue, Event, Finish, MockModel, ModelError, ToolCall, ToolRegistry
+from grees_reference.journal import recover_journal
+from grees_reference.orchestrator import (
     MAX_CONCURRENCY,
     MAX_TASKS,
     OrchestratorConfig,
@@ -19,7 +19,7 @@ from quanta_reference.orchestrator import (
     run_batch,
     run_batch_journaled,
 )
-from quanta_reference.recovery import StatusKind
+from grees_reference.recovery import StatusKind
 
 
 class _CallbackModel:

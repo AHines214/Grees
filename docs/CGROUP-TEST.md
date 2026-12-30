@@ -1,5 +1,5 @@
 # Cgroup v2 feasibility environment
-This is a local resource-control smoke test, not a sandbox or a security certification. Do not run untrusted handlers in Quanta; Phase 4 is not implemented.
+This is a local resource-control smoke test, not a sandbox or a security certification. Do not run untrusted handlers in Grees; Phase 4 is not implemented.
 ## Run
 From the repository in a Linux session with systemd's user manager running, cgroup v2, delegated cpu/memory/pids controllers, Bash, Python 3, systemd, util-linux, coreutils, grep and awk:
     bash scripts/cgroup-smoke.sh

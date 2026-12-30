@@ -1,8 +1,8 @@
 #![no_main]
 
-use quanta_core::sandbox_tool::{encode_tool_call, parse_tool_result};
-use quanta_core::tools::{Field, ToolCall, ToolError, Value};
-use quanta_core::wire::parse_tool_call;
+use grees::sandbox_tool::{encode_tool_call, parse_tool_result};
+use grees::tools::{Field, ToolCall, ToolError, Value};
+use grees::wire::parse_tool_call;
 use libfuzzer_sys::fuzz_target;
 use serde_json::json;
 use std::collections::BTreeMap;

@@ -3,7 +3,7 @@
 version = 3
 
 [[package]]
-name = "quanta-core"
+name = "grees"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -11,10 +11,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "quanta-ffi"
+name = "grees-ffi"
 version = "0.1.0"
 dependencies = [
- "quanta-core",
+ "grees",
  "serde",
  "serde_json",
 ]

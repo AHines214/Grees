@@ -3,10 +3,10 @@
 set -eu
 if [ "${1:-}" != "--inside" ]; then
   [ "$#" -eq 0 ] || { echo "usage: $0" >&2; exit 2; }
-  exec systemd-run --user --scope -p Delegate=yes --unit="quanta-cgroup-smoke-$$" bash "$(readlink -f "$0")" --inside
+  exec systemd-run --user --scope -p Delegate=yes --unit="grees-cgroup-smoke-$$" bash "$(readlink -f "$0")" --inside
 fi
 cg="/sys/fs/cgroup$(cut -d: -f3 /proc/self/cgroup)"
-case "$cg" in /sys/fs/cgroup/*/quanta-cgroup-smoke-*.scope) ;; *) echo "not in probe scope" >&2; exit 1;; esac
+case "$cg" in /sys/fs/cgroup/*/grees-cgroup-smoke-*.scope) ;; *) echo "not in probe scope" >&2; exit 1;; esac
 [ "$(findmnt -n -o FSTYPE -T "$cg")" = cgroup2 ]
 [ -w "$cg" ] && [ -z "$(cat "$cg/cgroup.subtree_control")" ]
 for controller in cpu memory pids; do

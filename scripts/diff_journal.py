@@ -5,14 +5,14 @@ import sys
 import tempfile
 from pathlib import Path
 
-from quanta_reference.journal import (
+from grees_reference.journal import (
     JournalError,
     JournalPayload,
     JournalWriter,
     break_stale_lock,
     recover_journal,
 )
-from quanta_reference.recovery import Record, RecordKind, Status, StatusKind
+from grees_reference.recovery import Record, RecordKind, Status, StatusKind
 
 
 def main() -> None:

@@ -3,7 +3,7 @@
 version = 4
 
 [[package]]
-name = "quanta-core"
+name = "grees"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -11,10 +11,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "quanta-ipc-fuzz"
+name = "grees-ipc-fuzz"
 version = "0.0.0"
 dependencies = [
- "quanta-core",
+ "grees",
  "libfuzzer-sys",
  "serde_json",
 ]

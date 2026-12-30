@@ -4,7 +4,7 @@ import random
 import subprocess
 import sys
 from pathlib import Path
-from quanta_reference.wire import parse_tool_call, WireError, MAX_WIRE_BYTES
+from grees_reference.wire import parse_tool_call, WireError, MAX_WIRE_BYTES
 def python_result(raw):
     try:
         call = parse_tool_call(raw)
@@ -14,7 +14,7 @@ def python_result(raw):
         return ["b" if type(v) is bool else "i" if type(v) is int else "s", v]
     return {"name": call.name, "arguments": {k: tag(v) for k, v in call.arguments.items()}}
 root = Path(__file__).resolve().parents[1]
-fixture = root / "crates/quanta-core/tests/wire_cases.txt"
+fixture = root / "crates/grees/tests/wire_cases.txt"
 cases = [line[1:] for line in fixture.read_bytes().splitlines()]
 seeds = [b'{"version":1,"name":"echo","arguments":{"text":"hi"}}',
          b'{"version":1,"name":"add","arguments":{"a":-1,"b":2}}',

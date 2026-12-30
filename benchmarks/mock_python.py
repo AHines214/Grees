@@ -1,6 +1,6 @@
 """Two-step in-process mock workload; see README for protocol and limits."""
 from time import perf_counter_ns
-from quanta_reference import Continue, Finish, Event, MockModel, execute
+from grees_reference import Continue, Finish, Event, MockModel, execute
 WARMUP = 1_000
 ITERATIONS = 10_000
 SAMPLES = 5

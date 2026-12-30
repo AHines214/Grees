@@ -1,3 +1,3 @@
 [workspace]
-members = ["crates/quanta-core", "crates/quanta-ffi"]
+members = ["crates/grees", "crates/grees-ffi"]
 resolver = "2"

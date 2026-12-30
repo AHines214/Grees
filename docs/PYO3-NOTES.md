@@ -9,8 +9,8 @@ The original Phase 10 WSL2 environment is verified offline with:
 - No `maturin`, `pyo3`, `cffi`, or `cython` installed in Python (and no `.deb` packages cached in `/var/cache/apt/archives`)
 
 Because `rustc --crate-type=cdylib` and Python stdlib `ctypes` work completely offline with **zero new Cargo or Python dependencies**, Phase 10 delivers:
-- `crates/quanta-ffi`: minimal, panic-safe (`catch_unwind`), caller-owned-buffer C-ABI `cdylib` reusing `quanta-core`
-- `python/quanta_agent_sdk`: stdlib `ctypes` wrapper (`QuantaCore`, `QuantaFfiError`) separate from the pure-Python `quanta_reference` suite
+- `crates/grees-ffi`: minimal, panic-safe (`catch_unwind`), caller-owned-buffer C-ABI `cdylib` reusing `grees`
+- `python/grees`: stdlib `ctypes` wrapper (`GreesCore`, `GreesFfiError`) separate from the pure-Python `grees_reference` suite
 
 ## Requirements for a Future PyO3 + Maturin Wheel Backend
 
@@ -22,8 +22,8 @@ When network access and new dependencies are explicitly approved:
    - Ubuntu Noble's apt package `librust-pyo3-dev 0.20.2-2` is older than ideal for Python `3.12+`.
 2. **Build tooling**:
    - Install `maturin` (e.g., pinned in a dedicated virtualenv or CI image) and add `pyproject.toml` with `[build-system] requires = ["maturin>=1.5,<2"]`.
-   - Keep `crates/quanta-ffi` (or a new `crates/quanta-py` member) isolated from `crates/quanta-core` so the core library stays free of Python linking dependencies.
+   - Keep `crates/grees-ffi` (or a new `crates/grees-py` member) isolated from `crates/grees` so the core library stays free of Python linking dependencies.
 3. **Security & ABI parity**:
    - Preserve the same strict validation, input caps, zero raw secret leakage in errors, and fail-closed behavior already tested in `python/tests/test_sdk_ffi.py`.
-   - Keep `python/quanta_reference/` pure Python as the independent differential oracle.
+   - Keep `python/grees_reference/` pure Python as the independent differential oracle.
    - Note that in-process Python extensions (both `ctypes` and PyO3) share the host process and do NOT provide sandboxing or isolation.

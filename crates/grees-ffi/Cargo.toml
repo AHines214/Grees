@@ -1,0 +1,18 @@
+[package]
+name = "grees-ffi"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Aaron Hines"]
+repository = "https://github.com/AHines214/Grees"
+readme = "../../README.md"
+rust-version = "1.75"
+description = "Caller-owned-buffer C ABI bindings for grees"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+grees = { path = "../grees", version = "=0.1.0" }
+serde = "=1.0.203"
+serde_json = "=1.0.117"

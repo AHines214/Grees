@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
-from quanta_reference import execute, execute_with_tools, Finish, MockModel
-from quanta_reference.tools import ToolCall, ToolOutcome, ToolRegistry
+from grees_reference import execute, execute_with_tools, Finish, MockModel
+from grees_reference.tools import ToolCall, ToolOutcome, ToolRegistry
 def value(spec):
     kind, raw = spec.split(":", 1)
     if kind == "s": return raw
@@ -10,7 +10,7 @@ def value(spec):
     raise ValueError(spec)
 class ToolTests(unittest.TestCase):
     def test_shared_contract(self):
-        fixture = Path(__file__).resolve().parents[2] / "crates/quanta-core/tests/tools_contract.txt"
+        fixture = Path(__file__).resolve().parents[2] / "crates/grees/tests/tools_contract.txt"
         lines = [line for line in fixture.read_text().splitlines() if not line.startswith("#")]
         self.assertEqual(len(lines), 17)
         for line in lines:

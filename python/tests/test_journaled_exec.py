@@ -2,20 +2,20 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from quanta_reference import (
+from grees_reference import (
     Continue,
     Finish,
     MockModel,
     ModelError,
     execute_with_tools,
 )
-from quanta_reference.journal import JournalError, recover_journal
-from quanta_reference.journaled import (
+from grees_reference.journal import JournalError, recover_journal
+from grees_reference.journaled import (
     execute_journaled,
     execute_with_tools_journaled,
 )
-from quanta_reference.recovery import RecordKind, Status, StatusKind
-from quanta_reference.tools import ToolCall, ToolOutcome, ToolRegistry
+from grees_reference.recovery import RecordKind, Status, StatusKind
+from grees_reference.tools import ToolCall, ToolOutcome, ToolRegistry
 
 
 class CountingDispatcher:

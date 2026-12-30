@@ -5,8 +5,8 @@ import sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "python"))
-from quanta_reference.recovery import Record as R, RecordKind as K
-from quanta_reference.recovery import StatusKind as SK, InvalidJournal, validate
+from grees_reference.recovery import Record as R, RecordKind as K
+from grees_reference.recovery import StatusKind as SK, InvalidJournal, validate
 kinds = dict(zip("sciodfl", (K.STARTED, K.CONTINUED, K.TOOL_INTENT,
     K.TOOL_OUTCOME, K.COMPLETED, K.FAILED, K.LIMIT_REACHED)))
 values = (0, 1, 2, 0xffffffff)
@@ -26,7 +26,7 @@ def py_status(case):
     return prefix + (str(status.step) if status.step is not None else "")
 data = "\n".join(" ".join(f"{k}{v}" for k, v in case) for case in cases) + "\n"
 result = subprocess.run(["cargo", "run", "--offline", "--locked", "--quiet",
-    "-p", "quanta-core", "--example", "recovery_probe"], cwd=ROOT,
+    "-p", "grees", "--example", "recovery_probe"], cwd=ROOT,
     input=data, text=True, stdout=subprocess.PIPE, check=True)
 actual = result.stdout.splitlines()
 if len(actual) != len(cases):

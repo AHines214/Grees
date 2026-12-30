@@ -22,7 +22,7 @@ class BuildSdk(build_py):
             raise RuntimeError("The preview wheel supports Linux x86_64 only")
         super().run()
         output = subprocess.check_output(
-            ["cargo", "build", "--manifest-path", "crates/quanta-ffi/Cargo.toml",
+            ["cargo", "build", "--manifest-path", "crates/grees-ffi/Cargo.toml",
              "--release", "--locked", "--message-format=json"],
             text=True,
         )
@@ -31,10 +31,10 @@ class BuildSdk(build_py):
             if event.get("reason") != "compiler-artifact":
                 continue
             for filename in event["filenames"]:
-                if Path(filename).name == "libquanta_ffi.so":
-                    shutil.copy2(filename, Path(self.build_lib) / "quanta_agent_sdk")
+                if Path(filename).name == "libgrees_ffi.so":
+                    shutil.copy2(filename, Path(self.build_lib) / "grees")
                     return
-        raise RuntimeError("Cargo did not produce libquanta_ffi.so")
+        raise RuntimeError("Cargo did not produce libgrees_ffi.so")
 
 
 class NativeWheel(bdist_wheel):

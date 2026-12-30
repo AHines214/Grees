@@ -9,7 +9,7 @@ Namespaces share the host kernel and do not defend against kernel vulnerabilitie
 Specify policy and resource ownership, probe required features without changing host settings, implement a race-safe launch handshake and cleanup, and test deny paths, inherited descriptors, filesystem and network access, process descendants, output flooding, memory/CPU/time limits, cancellation and host crash recovery on each supported platform. Have the boundary independently reviewed and fuzz IPC. Tests cannot prove absence of escapes. Unsupported platforms must return an explicit error.
 
 ## Evidence for independent review
-Review crates/quanta-core/src/sandbox.rs and sandbox_tool.rs alongside the corresponding integration tests. Record the reviewed Git revision, host kernel and architecture, Bubblewrap version, systemd delegation, policy settings and which live tests actually ran. Check these questions against the implementation and document findings with their disposition and retest evidence.
+Review crates/grees/src/sandbox.rs and sandbox_tool.rs alongside the corresponding integration tests. Record the reviewed Git revision, host kernel and architecture, Bubblewrap version, systemd delegation, policy settings and which live tests actually ran. Check these questions against the implementation and document findings with their disposition and retest evidence.
 
 - Who authorizes each executable, bind mount, environment entry and tool schema?
 - Which controls are mandatory for the proposed deployment, and how does launch respond when each is unavailable?
@@ -36,7 +36,7 @@ A second AI agent reviewed the source, test assertions, documentation and prior 
 
 | Priority | Finding | Disposition |
 | --- | --- | --- |
-| High | The probe in crates/quanta-core/tests/sandbox.rs checks selected descriptor names and a memory kill. Configuration alone gives insufficient evidence of CPU and task enforcement. | Open. Require direct measurements of those limits, descriptor ownership, and descendant cleanup after cancellation and host exit before relying on isolation for untrusted workloads. |
+| High | The probe in crates/grees/tests/sandbox.rs checks selected descriptor names and a memory kill. Configuration alone gives insufficient evidence of CPU and task enforcement. | Open. Require direct measurements of those limits, descriptor ownership, and descendant cleanup after cancellation and host exit before relying on isolation for untrusted workloads. |
 | High | Conditional test returns and aggregate passing counts in the original VM package could conceal skipped live checks. | The revised VM harness checks executable prerequisites, the active user bus, four named live results, both suite totals, the empty scope list and reboot markers. See the fresh logs in the review archive. |
 | Medium | Architecture notes gave conflicting reaper and fuzzing information. | Updated the opt-in cleanup description and recorded the valid-message scope of the campaign. The manifest supports consistency checks. It provides no third-party attestation. |
 

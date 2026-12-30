@@ -28,13 +28,13 @@ These are **in-process mock microbenchmarks only** (no network LLM, no sandbox l
 From the repository root (with the Rust toolchain on `PATH`):
 
 ```sh
-CARGO_TARGET_DIR="$HOME/.cache/quanta-target" cargo build --release --locked --offline --example bench_suite
+CARGO_TARGET_DIR="$HOME/.cache/grees-target" cargo build --release --locked --offline --example bench_suite
 PYTHONPATH=python python3 scripts/run_benchmarks.py \
   --rounds 5 \
   --warmup 1000 \
   --iterations 10000 \
   --samples 5 \
-  --rust-bin "$HOME/.cache/quanta-target/release/examples/bench_suite" \
+  --rust-bin "$HOME/.cache/grees-target/release/examples/bench_suite" \
   --output benchmarks/results/mock_latest.json
 ```
 

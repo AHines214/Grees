@@ -1,7 +1,7 @@
 """Phase 3 deterministic seeded adversarial property tests.
 
 Exercises >= 2,000 generated and adversarial cases across
-`quanta_reference.wire.parse_tool_call` and `quanta_reference.tools.RegisteredTools`.
+`grees_reference.wire.parse_tool_call` and `grees_reference.tools.RegisteredTools`.
 """
 from __future__ import annotations
 
@@ -10,8 +10,8 @@ import random
 import string
 import unittest
 
-from quanta_reference.tools import Field, MAX_I64, MIN_I64, RegisteredTools, ToolOutcome
-from quanta_reference.wire import MAX_WIRE_BYTES, WireError, parse_tool_call
+from grees_reference.tools import Field, MAX_I64, MIN_I64, RegisteredTools, ToolOutcome
+from grees_reference.wire import MAX_WIRE_BYTES, WireError, parse_tool_call
 
 _NAME_HEAD = string.ascii_lowercase
 _NAME_TAIL = string.ascii_lowercase + string.digits + "_"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Controlled alternating Rust vs Python benchmark runner for Quanta Phase 9.
+"""Controlled alternating Rust vs Python benchmark runner for Grees Phase 9.
 
 Stdlib only. Does not compile binaries itself; pass a prebuilt release binary
 via --rust-bin. Records environment metadata, alternating invocation order, raw
@@ -195,7 +195,7 @@ def _invoke_suite(
 
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Run controlled alternating Rust vs Python Quanta mock benchmarks.",
+        description="Run controlled alternating Rust vs Python Grees mock benchmarks.",
     )
     parser.add_argument("--rounds", type=int, default=5, help="Alternating rounds (default: 5)")
     parser.add_argument("--warmup", type=int, default=1000, help="Warmup iterations per run (default: 1000)")

@@ -6,8 +6,8 @@ import time
 import unittest
 from unittest import mock
 
-from quanta_reference import Continue, Event, Finish, ModelError, execute_with_tools
-from quanta_reference.provider import (
+from grees_reference import Continue, Event, Finish, ModelError, execute_with_tools
+from grees_reference.provider import (
     MAX_BODY_BYTES,
     MAX_HISTORY_EVENTS,
     MAX_TEXT_BYTES,
@@ -20,7 +20,7 @@ from quanta_reference.provider import (
     decode_response,
     encode_request,
 )
-from quanta_reference.tools import ToolCall, ToolOutcome, ToolRecord, ToolRegistry
+from grees_reference.tools import ToolCall, ToolOutcome, ToolRecord, ToolRegistry
 
 
 class FakeTransport:
@@ -98,7 +98,7 @@ class _LoopbackHandler(http.server.BaseHTTPRequestHandler):
 class ProviderTests(unittest.TestCase):
     def test_config_validation(self) -> None:
         ProviderConfig("http://127.0.0.1:8080/v1", "test-model:v1").validate()
-        ProviderConfig("https://api.example.com/v1", "gpt_4.1-mini", api_key_env="QUANTA_API_KEY").validate()
+        ProviderConfig("https://api.example.com/v1", "gpt_4.1-mini", api_key_env="GREES_API_KEY").validate()
 
         bad_scheme = [
             "ftp://example.com/v1",
@@ -250,7 +250,7 @@ class ProviderTests(unittest.TestCase):
 
     def test_http_model_bearer_auth_and_content_free_errors(self) -> None:
         secret = "SUPER_SECRET_TOKEN_XYZ_999"
-        env_name = "QUANTA_TEST_PROVIDER_KEY"
+        env_name = "GREES_TEST_PROVIDER_KEY"
         cfg = ProviderConfig("https://example.invalid/v1", "mock-1", api_key_env=env_name)
         registry = ToolRegistry()
         registry.enable("add")

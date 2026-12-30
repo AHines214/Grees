@@ -1,9 +1,9 @@
 import unittest
 from pathlib import Path
-from quanta_reference import Continue, Finish, Event, MockModel, ModelError, execute
+from grees_reference import Continue, Finish, Event, MockModel, ModelError, execute
 class ReferenceTests(unittest.TestCase):
     def test_shared_contract(self):
-        fixture = Path(__file__).resolve().parents[2] / "crates" / "quanta-core" / "tests" / "contract.txt"
+        fixture = Path(__file__).resolve().parents[2] / "crates" / "grees" / "tests" / "contract.txt"
         for line in fixture.read_text(encoding="utf-8").splitlines():
             if not line or line.startswith("#"):
                 continue

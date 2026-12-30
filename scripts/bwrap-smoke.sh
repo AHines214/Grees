@@ -3,7 +3,7 @@
 set -euo pipefail
 : "${BWRAP:?Set BWRAP to the absolute path of a trusted bubblewrap executable}"
 [[ "$BWRAP" = /* && -x "$BWRAP" ]] || { echo "BWRAP must be absolute and executable" >&2; exit 1; }
-marker="$(mktemp /tmp/quanta-bwrap-smoke.XXXXXXXX)"
+marker="$(mktemp /tmp/grees-bwrap-smoke.XXXXXXXX)"
 trap 'rm -f -- "$marker"' EXIT
 host_ns=()
 for ns in user mnt pid net ipc uts cgroup; do

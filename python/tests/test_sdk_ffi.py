@@ -1,6 +1,6 @@
-"""Integration tests for `quanta_agent_sdk` (`ctypes` wrapper over `libquanta_ffi.so`).
+"""Integration tests for `grees` (`ctypes` wrapper over `libgrees_ffi.so`).
 
-Skips cleanly if `libquanta_ffi.so` has not been built yet.
+Skips cleanly if `libgrees_ffi.so` has not been built yet.
 """
 from __future__ import annotations
 
@@ -9,13 +9,13 @@ import os
 from pathlib import Path
 import unittest
 
-from quanta_reference.tools import MAX_I64
-from quanta_reference.wire import WireError, parse_tool_call as py_parse_tool_call
-from quanta_agent_sdk import (
+from grees_reference.tools import MAX_I64
+from grees_reference.wire import WireError, parse_tool_call as py_parse_tool_call
+from grees import (
     EXPECTED_ABI_VERSION,
     STATUS_INVALID_INPUT,
-    QuantaCore,
-    QuantaFfiError,
+    GreesCore,
+    GreesFfiError,
     find_default_library,
 )
 
@@ -27,14 +27,14 @@ def _locate_lib() -> Path | None:
         return None
 
 
-class QuantaSdkFfiTests(unittest.TestCase):
+class GreesSdkFfiTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         lib_path = _locate_lib()
         if lib_path is None:
-            raise unittest.SkipTest("libquanta_ffi.so not built yet")
+            raise unittest.SkipTest("libgrees_ffi.so not built yet")
         cls.lib_path = lib_path
-        cls.core = QuantaCore(lib_path)
+        cls.core = GreesCore(lib_path)
 
     def test_abi_version_matches(self) -> None:
         self.assertEqual(self.core.abi_version, EXPECTED_ABI_VERSION)
@@ -71,7 +71,7 @@ class QuantaSdkFfiTests(unittest.TestCase):
             with self.subTest(invalid=raw):
                 with self.assertRaises(WireError):
                     py_parse_tool_call(raw)
-                with self.assertRaises(QuantaFfiError) as ctx:
+                with self.assertRaises(GreesFfiError) as ctx:
                     self.core.parse_tool_call(raw)
                 self.assertEqual(ctx.exception.code, STATUS_INVALID_INPUT)
 
@@ -152,12 +152,12 @@ class QuantaSdkFfiTests(unittest.TestCase):
             ]),
             {"status": "terminal"},
         )
-        with self.assertRaises(QuantaFfiError) as ctx:
+        with self.assertRaises(GreesFfiError) as ctx:
             self.core.validate_recovery([])
         self.assertEqual(ctx.exception.code, STATUS_INVALID_INPUT)
 
     def test_buffer_too_small_automatic_retry(self) -> None:
-        tiny_core = QuantaCore(self.lib_path, initial_buffer_size=1)
+        tiny_core = GreesCore(self.lib_path, initial_buffer_size=1)
         parsed = tiny_core.parse_tool_call(
             b'{"version":1,"name":"echo","arguments":{"text":"retry-works"}}'
         )
@@ -169,13 +169,13 @@ class QuantaSdkFfiTests(unittest.TestCase):
             "name": "echo",
             "arguments": {"text": "a" * (70 * 1024)},
         }).encode("utf-8")
-        with self.assertRaises(QuantaFfiError) as ctx:
+        with self.assertRaises(GreesFfiError) as ctx:
             tiny_core.parse_tool_call(oversized)
         self.assertEqual(ctx.exception.code, STATUS_INVALID_INPUT)
 
     def test_missing_library_raises(self) -> None:
         with self.assertRaises(FileNotFoundError):
-            QuantaCore("/nonexistent/path/libquanta_ffi.so")
+            GreesCore("/nonexistent/path/libgrees_ffi.so")
 
 
 if __name__ == "__main__":

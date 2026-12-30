@@ -1,6 +1,6 @@
 import unittest
-from quanta_reference.recovery import Record as R, RecordKind as K
-from quanta_reference.recovery import Status as S, StatusKind as SK, InvalidJournal, validate
+from grees_reference.recovery import Record as R, RecordKind as K
+from grees_reference.recovery import Status as S, StatusKind as SK, InvalidJournal, validate
 
 class RecoveryTests(unittest.TestCase):
     def test_prefixes_and_terminals(self):
@@ -34,7 +34,7 @@ class RecoveryTests(unittest.TestCase):
 
     def test_shared_cases(self):
         from pathlib import Path
-        path = Path(__file__).resolve().parents[2] / "crates/quanta-core/tests/recovery_cases.txt"
+        path = Path(__file__).resolve().parents[2] / "crates/grees/tests/recovery_cases.txt"
         cases = path.read_text(encoding="utf-8").splitlines()
         self.assertEqual(len(cases), 21)
         kinds = {"s": K.STARTED, "c": K.CONTINUED, "i": K.TOOL_INTENT,

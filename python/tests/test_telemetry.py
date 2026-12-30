@@ -1,8 +1,8 @@
 import json
 import unittest
 
-from quanta_reference import Continue, Finish, MockModel, ModelError, execute_with_tools
-from quanta_reference.telemetry import (
+from grees_reference import Continue, Finish, MockModel, ModelError, execute_with_tools
+from grees_reference.telemetry import (
     MAX_SPANS,
     TELEMETRY_VERSION,
     DurationSummary,
@@ -12,7 +12,7 @@ from quanta_reference.telemetry import (
     execute_with_telemetry,
     summary_stats,
 )
-from quanta_reference.tools import ToolCall, ToolRegistry
+from grees_reference.tools import ToolCall, ToolRegistry
 
 
 class TelemetryTests(unittest.TestCase):

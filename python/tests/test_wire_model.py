@@ -1,7 +1,7 @@
 import unittest
-from quanta_reference import Continue, Finish, MockModel, execute_with_tools
-from quanta_reference.tools import ToolCall, ToolOutcome, ToolRegistry
-from quanta_reference.wire_model import WireCall, WireModel
+from grees_reference import Continue, Finish, MockModel, execute_with_tools
+from grees_reference.tools import ToolCall, ToolOutcome, ToolRegistry
+from grees_reference.wire_model import WireCall, WireModel
 VALID = b'{"version":1,"name":"echo","arguments":{"text":"hi"}}'
 class Counter:
     def __init__(self):

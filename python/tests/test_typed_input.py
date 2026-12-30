@@ -1,5 +1,5 @@
 import unittest
-from quanta_reference.tools import ToolCall
+from grees_reference.tools import ToolCall
 class TypedInputTests(unittest.TestCase):
     def test_unencodable_text_is_rejected(self):
         bad = "\ud800"

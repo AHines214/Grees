@@ -1,9 +1,9 @@
 import unittest
 from pathlib import Path
-from quanta_reference.wire import parse_tool_call, WireError, MAX_WIRE_BYTES
+from grees_reference.wire import parse_tool_call, WireError, MAX_WIRE_BYTES
 class WireTests(unittest.TestCase):
     def test_shared_cases(self):
-        path = Path(__file__).resolve().parents[2] / "crates/quanta-core/tests/wire_cases.txt"
+        path = Path(__file__).resolve().parents[2] / "crates/grees/tests/wire_cases.txt"
         for number, line in enumerate(path.read_bytes().splitlines(), 1):
             with self.subTest(case=number):
                 if line.startswith(b"+"):
@@ -36,7 +36,7 @@ class WireTests(unittest.TestCase):
             parse_tool_call(args_call(33))
 class WireDispatchTests(unittest.TestCase):
     def test_decode_does_not_enable_or_authorize(self):
-        from quanta_reference.tools import ToolRegistry, ToolOutcome
+        from grees_reference.tools import ToolRegistry, ToolOutcome
         call = parse_tool_call(b'{"version":1,"name":"echo","arguments":{"text":"hi"}}')
         registry = ToolRegistry()
         self.assertEqual(registry.dispatch(call), ToolOutcome(error="UnknownTool"))
