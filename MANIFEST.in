@@ -1,0 +1,2 @@
+include Cargo.lock Cargo.toml
+recursive-include crates *.rs *.toml *.txt

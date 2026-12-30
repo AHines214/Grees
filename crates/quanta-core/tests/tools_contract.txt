@@ -1,0 +1,18 @@
+# enabled|tool|key:type:value,...|outcome
+-|echo|text:s:hi|e:UnknownTool
+echo|unknown||e:UnknownTool
+echo|echo|text:s:hi|s:hi
+echo|echo||e:InvalidArguments
+echo|echo|text:i:1|e:InvalidArguments
+echo|echo|text:s:hi,extra:b:true|e:InvalidArguments
+add|add|a:i:2,b:i:-3|i:-1
+add|add|a:b:true,b:i:2|e:InvalidArguments
+add|add|a:i:9223372036854775807,b:i:1|e:Overflow
+add|add|a:i:-9223372036854775808,b:i:-1|e:Overflow
+add|add|a:i:-9223372036854775808,b:i:0|i:-9223372036854775808
+add|add|a:i:9223372036854775807,b:i:-9223372036854775808|i:-1
+add|add|a:i:0,b:i:0|i:0
+add|add|a:i:1|e:InvalidArguments
+add|add|a:i:1,b:i:2,c:i:3|e:InvalidArguments
+echo|echo|text:s:|s:
+echo|echo|text:s:é|s:é

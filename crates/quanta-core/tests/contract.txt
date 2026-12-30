@@ -1,0 +1,8 @@
+# input|max_steps|script|ordered events; / and ; delimit this test-only format
+task|3|C/thinking;F/answer|Started/0/task;Continued/1/thinking;Completed/2/answer
+task|1|C/one;F/two|Started/0/task;Continued/1/one;LimitReached/1/
+task|0|F/answer|Started/0/task;LimitReached/0/
+task|4|E/offline|Started/0/task;Failed/1/offline
+task|2|-|Started/0/task;Failed/1/mock script exhausted
+task|2|C/one|Started/0/task;Continued/1/one;Failed/2/mock script exhausted
+|1|F/|Started/0/;Completed/1/

@@ -1,0 +1,18 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Fetch locked dependencies
+        run: cargo fetch --locked
+      - name: Build SDK library
+        run: cargo build --release --locked --offline -p quanta-ffi
+      - name: Run offline tests
+        env:
+          QUANTA_FFI_LIB: ${{ github.workspace }}/target/release/libquanta_ffi.so
+        run: bash scripts/test.sh

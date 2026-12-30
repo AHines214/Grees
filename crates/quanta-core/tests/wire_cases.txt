@@ -1,0 +1,24 @@
++{"version":1,"name":"echo","arguments":{"text":"hi","n":-9223372036854775808,"b":true}}
++{"arguments":{},"version":1,"name":"a"}
++{"version":1,"name":"a_1","arguments":{"x":9223372036854775807,"y":false,"s":"\u00e9\ud83d\ude00"}}
+-{"version":true,"name":"a","arguments":{}}
+-{"version":1.0,"name":"a","arguments":{}}
+-{"version":2,"name":"a","arguments":{}}
+-{"name":"a","arguments":{}}
+-{"version":1,"name":"a","arguments":{},"other":0}
+-{"version":1,"version":1,"name":"a","arguments":{}}
+-{"version":1,"name":"a","arguments":{"a":1,"\u0061":2}}
+-{"version":1,"name":"A","arguments":{}}
+-{"version":1,"name":"a","arguments":{"1x":1}}
+-{"version":1,"name":"a","arguments":{"x":-0}}
+-{"version":1,"name":"a","arguments":{"x":9223372036854775808}}
+-{"version":1,"name":"a","arguments":{"x":-9223372036854775809}}
+-{"version":1,"name":"a","arguments":{"x":1.0}}
+-{"version":1,"name":"a","arguments":{"x":1e0}}
+-{"version":1,"name":"a","arguments":{"x":NaN}}
+-{"version":1,"name":"a","arguments":{"x":null}}
+-{"version":1,"name":"a","arguments":{"x":[]}}
+-{"version":1,"name":"a","arguments":{"x":{}}}
+-{"version":1,"name":"a","arguments":{"x":"\ud800"}}
+-{"version":1,"name":"a","arguments":{}} true
+-{"version":1,"name":"a","arguments":{}

@@ -1,0 +1,22 @@
+[package]
+name = "quanta-ipc-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+
+[dependencies]
+quanta-core = { path = "../crates/quanta-core" }
+libfuzzer-sys = "0.4"
+serde_json = "=1.0.117"
+
+[[bin]]
+name = "ipc_roundtrip"
+path = "fuzz_targets/ipc_roundtrip.rs"
+test = false
+doc = false
+bench = false

@@ -1,0 +1,21 @@
+a1|s2
+i1|s2 i1
+a2|s2 i1 o1
+t|s2 i1 o1 d2
+n|s0
+t|s0 l0
+n|s1 c1
+t|s1 c1 l1
+t|s2 c1 f2
+x|
+x|c1
+x|s2 s2
+x|s2 c2
+x|s2 o1
+x|s2 i1 o2
+x|s2 i1 d1
+x|s2 d1 c2
+x|s2 l2
+x|s0 i1
+x|s1 c1 c2
+a1|s4294967295

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=75,<81", "wheel>=0.45,<0.46"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quanta-agent-sdk"
+version = "0.1.0"
+license = "MIT"
+authors = [{name = "Aaron Hines"}]
+description = "Experimental ctypes SDK for the Quanta bounded execution loop"
+requires-python = ">=3.11"
+readme = "README.md"
+classifiers = ["Development Status :: 3 - Alpha", "Operating System :: POSIX :: Linux"]
+
+[tool.setuptools]
+package-dir = {"" = "python"}
+packages = ["quanta_agent_sdk"]
+
+[project.urls]
+Repository = "https://github.com/AHines214/Quanta"
